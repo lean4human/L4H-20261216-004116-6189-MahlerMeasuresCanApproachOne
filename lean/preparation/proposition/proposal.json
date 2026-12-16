@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real $\\varepsilon>0$",
+      "id": "positive-tolerance",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否都存在整系数多项式 $f\\in\\mathbb{Z}[X]$",
+      "id": "integer-polynomial-witness",
+      "lean_fragment": "∃ f : ℤ[X]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n1<M(f)<1+\\varepsilon\\,?\n$$",
+      "id": "open-interval",
+      "lean_fragment": "1 < M f ∧ M f < 1 + ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $f\\ne 0$, write $f(X)=a\\prod_{i=1}^{d}(X-\\alpha_i)$ over $\\mathbb{C}$, with roots counted with multiplicity.",
+      "id": "complex-roots-with-multiplicity",
+      "lean_fragment": "let g : ℂ[X] := f.map (algebraMap ℤ ℂ)\n    ‖g.leadingCoeff‖ * (g.roots.map (max 1 ‖·‖)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "定义\n$$\nM(f)=|a|\\prod_{i=1}^{d}\\max\\{1,|\\alpha_i|\\}.\n$$",
+      "id": "multiplicative-measure",
+      "lean_fragment": "‖g.leadingCoeff‖ * (g.roots.map (max 1 ‖·‖)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty product is $1$, and $M(0)=0$.",
+      "id": "zero-and-empty-product",
+      "lean_fragment": "‖g.leadingCoeff‖ * (g.roots.map (max 1 ‖·‖)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "由于 $M(f)\\ge |a|$，非零整系数多项式若满足 $M(f)<2$，其首项系数必为 $a=\\pm1$。必要时将 $f$ 换成 $-f$，即成首一多项式，测度保持相同。因此在逼近问题中取 $\\min\\{\\varepsilon,1\\}$ 就得到首一版本。首一版本也蕴含上面的表述。",
+      "id": "monic-equivalence",
+      "lean_fragment": "let M : ℤ[X] → ℝ := fun f =>\n    let g : ℂ[X] := f.map (algebraMap ℤ ℂ)\n    ‖g.leadingCoeff‖ * (g.roots.map (max 1 ‖·‖)).prod\n  ∀ ε : ℝ, 0 < ε → ∃ f : ℤ[X], 1 < M f ∧ M f < 1 + ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The negation is the uniform gap conjecture. It says that a single real $\\eta>0$ satisfies $M(f)\\ge 1+\\eta$ for every $f\\in\\mathbb{Z}[X]$ with $M(f)>1$.",
+      "id": "negation-uniform-gap",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ f : ℤ[X], 1 < M f ∧ M f < 1 + ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a83247edb98d797727b3646d706cc1095d465fe",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish the existence of integer polynomials with measures in every prescribed open interval just above one. A disproof would establish a single positive gap that holds in every degree.",
+      "credit": "Derrick Henry Lehmer posed the monic integer polynomial question in 1933 and reported a degree-ten example. Peter Borwein, Edward Dobrowolski and Michael J. Mossinghoff give the equivalent formulation over all integer polynomials. Christopher Smyth obtained a sharp bound for nonreciprocal polynomials with nonzero constant term, and Dobrowolski obtained a degree-dependent bound in the general case of algebraic integers of measure greater than one.",
+      "motivation": "Lehmer used a product of root moduli to study how fast a sequence attached to a polynomial grows. His question asks whether integer polynomials can have multiplicative Mahler measures arbitrarily close to one from above.",
+      "statement": "For every real $\\varepsilon>0$, is there a polynomial $f\\in\\mathbb{Z}[X]$ whose multiplicative Mahler measure satisfies\n$$\n1<M(f)<1+\\varepsilon\\,?\n$$",
+      "title": "Lehmer’s Mahler measure problem"
+    },
+    "zh": {
+      "contribution": "证明该命题将确立，对每个以一为左端点的开区间，都有整系数多项式的测度落在其中。否证该命题将确立一个对所有次数统一有效的正间隔。",
+      "credit": "Derrick Henry Lehmer 于 1933 年对首一整系数多项式提出问题，并报告了一个十次例子。Peter Borwein、Edward Dobrowolski 和 Michael J. Mossinghoff 给出涵盖所有整系数多项式的等价表述。Christopher Smyth 对常数项非零的非互反多项式给出锐下界，Dobrowolski 对测度大于一的一般代数整数给出依赖次数的下界。",
+      "motivation": "Lehmer 用单位圆外根的模长乘积研究多项式所关联数列的增长。他问整系数多项式的乘法 Mahler 测度能否从上方任意接近一。",
+      "statement": "对每个实数 $\\varepsilon>0$，是否都存在整系数多项式 $f\\in\\mathbb{Z}[X]$，使其乘法 Mahler 测度满足\n$$\n1<M(f)<1+\\varepsilon\\,?\n$$",
+      "title": "Lehmer 的 Mahler 测度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-004116-6189-MahlerMeasuresCanApproachOne",
+  "review_scope": {
+    "boundary_cases": "零多项式测度零，非零常数测度等于常数绝对值，单位圆及其内部的根贡献一，重根按重数计。端点一和一加容差均排除，容差等于零不触发寻找见证。",
+    "correspondence": {
+      "conclusion": "对每个正容差，存在同一个整系数多项式，其乘法测度大于一且小于一加容差。经典否定给出一个对所有次数有效的正间隔。",
+      "correspondence": "Lean 的外层实数全称量词和正值前件确定容差，整系数存在量词绑定多项式，合取保留开区间两端。局部 M 经复数系数映射、复根多重集和实数乘积实现双语定义。",
+      "definitions": "对非零多项式，以复首项系数的绝对值乘上所有复根的 max(1,|α|)，每根按重数计。空积是一，零多项式由零首项系数得到测度零。",
+      "hypotheses": "每次先给定任一正实数 ε，见证是整系数一元多项式。首一版本可用较小的正容差约简得到，单位圆上的根依定义贡献一。",
+      "reviewer": "site-review-JgTY_wmsrxHj1GWelg-WrhPt0WgKDDX7pAlZwkLzSJY",
+      "scope": "登记命题取第 13 节开场问题的正向量化。原刊随后提及的历史数值门槛和十次例子的最优性分别属于后续命题。",
+      "source_statement": "1933 年原刊第 476 页第 13 节首段给定任意正实数容差，寻找首一整系数多项式，使单位圆外根乘积的绝对值落在一与一加容差之间。2007 年印刷第 348 页把它写成全体整系数多项式的严格不等式。"
+    },
+    "dependencies": "标准整数到复数嵌入、复数域上线性因式分解、根多重集及复模的乘法性支撑定义对应。实数全序与经典量词否定支撑间隔等价。Formal Conjectures 固定修订用于追溯测度公式。",
+    "domains": "ε、M 和间隔常数均为实数，见证属于 ℤ[X]，复根取自系数嵌入后的 ℂ[X]，量词没有预设次数上限。小于二的见证可换号使其首一。",
+    "nonvacuity": "常数二及 X−2 的测度均为二，说明严格大于一的测度集合非空。当 ε>1 时 X−2 给出见证，趋向零的容差保留原题的开放要求。",
+    "preparer": "site-publication-5a83247edb98d797727b3646d706cc1095d465fe",
+    "reviewer": "site-review-JgTY_wmsrxHj1GWelg-WrhPt0WgKDDX7pAlZwkLzSJY",
+    "source_sha256": "93407d215427c906949db445dc32fb5a90b70ee8e2e12991e2caa83846d03cb0",
+    "target_digest": "a13d9cfe868d85c2bba7bee732358610bda4086f1afba4cacc2704a83b1482b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Derrick Henry Lehmer"
+    ],
+    "locator": "Lehmer (1933), section 13, printed page 476, opening problem. Borwein, Dobrowolski and Mossinghoff (2007), page 348, give the equivalent form for all integer polynomials.",
+    "path": "README.md",
+    "prior_credit": "Derrick Henry Lehmer posed the approximation question and reported the degree-ten example. Christopher Smyth proved a sharp lower bound for the nonreciprocal case. Edward Dobrowolski proved a general bound that depends on the degree.",
+    "revision": "5a83247edb98d797727b3646d706cc1095d465fe",
+    "sha256": "93407d215427c906949db445dc32fb5a90b70ee8e2e12991e2caa83846d03cb0"
+  },
+  "source_digest": "93407d215427c906949db445dc32fb5a90b70ee8e2e12991e2caa83846d03cb0",
+  "sources": {
+    "README.md": {
+      "sha256": "93407d215427c906949db445dc32fb5a90b70ee8e2e12991e2caa83846d03cb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/--\nLehmer's approximation question (1933, §13), in the equivalent form for all integer\npolynomials used by Borwein, Dobrowolski and Mossinghoff (2007, p. 348).\nThe measure formula follows Formal Conjectures, commit\n9bc65daced6ad17f08f3fada894af359ce75c38b, LehmerMahlerMeasureProblem.lean, lines 38–42.\n-/\nnoncomputable def wishpool_target_prop : Prop :=\n  let M : ℤ[X] → ℝ := fun f =>\n    let g : ℂ[X] := f.map (algebraMap ℤ ℂ)\n    ‖g.leadingCoeff‖ * (g.roots.map (max 1 ‖·‖)).prod\n  ∀ ε : ℝ, 0 < ε → ∃ f : ℤ[X], 1 < M f ∧ M f < 1 + ε\n",
+    "state": "preparing",
+    "target_digest": "a13d9cfe868d85c2bba7bee732358610bda4086f1afba4cacc2704a83b1482b6"
+  },
+  "target_id": "proposition"
+}
