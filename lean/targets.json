@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-004116-6189-MahlerMeasuresCanApproachOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a13d9cfe868d85c2bba7bee732358610bda4086f1afba4cacc2704a83b1482b6",
+      "source": {
+        "revision": "eb460ce7603ad71a866fac40be60d8ac246cd237",
+        "path": "README.md",
+        "sha256": "2808ec4937a5d23e70d1bbb35075a72e362f10e89aeb4e982ff59fbdb992d510",
+        "authors": [
+          "Derrick Henry Lehmer"
+        ],
+        "locator": "Lehmer (1933), section 13, printed page 476, opening problem. Borwein, Dobrowolski and Mossinghoff (2007), page 348, give the equivalent form for all integer polynomials.",
+        "prior_credit": "Derrick Henry Lehmer posed the approximation question and reported the degree-ten example. Christopher Smyth proved a sharp lower bound for the nonreciprocal case. Edward Dobrowolski proved a general bound that depends on the degree."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real $\\varepsilon>0$, is there a polynomial $f\\in\\mathbb{Z}[X]$ whose multiplicative Mahler measure satisfies\n$$\n1<M(f)<1+\\varepsilon\\,?\n$$",
+          "title": "Lehmer’s Mahler measure problem",
+          "value": "Proving the target gives witnesses with measures arbitrarily close to one from above. Disproving it gives a positive gap valid in every degree."
+        },
+        "zh": {
+          "statement": "对每个实数 $\\varepsilon>0$，是否都存在整系数多项式 $f\\in\\mathbb{Z}[X]$，使其乘法 Mahler 测度满足\n$$\n1<M(f)<1+\\varepsilon\\,?\n$$",
+          "title": "Lehmer 的 Mahler 测度问题",
+          "value": "证明该命题会给出从上方任意逼近一的测度。否证该命题会得到对所有次数统一成立的正间隔。"
+        }
+      }
+    }
+  }
 }
